@@ -12,6 +12,7 @@ detailsOnDeathMenu.Debug = false
 
 detailsOnDeathMenu:RegisterEvent("PLAYER_REGEN_ENABLED")
 detailsOnDeathMenu:RegisterEvent("ENCOUNTER_END")
+Details:RegisterEncounterListener(detailsOnDeathMenu)
 DetailsFramework:ApplyStandardBackdrop(detailsOnDeathMenu)
 detailsOnDeathMenu:SetAlpha(0.75)
 

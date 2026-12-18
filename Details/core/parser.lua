@@ -5582,7 +5582,7 @@ local SPELL_POWER_PAIN = SPELL_POWER_PAIN or (PowerEnum and PowerEnum.Pain) or 1
 		--playing alone, just finish the combat right now
 		if (not IsInGroup() and not IsInRaid()) then
 			currentCombat.playing_solo = true
-			Details:SairDoCombate()
+			Details222.CoAEncounters.LeaveCombatSolo()
 		else
 			--is in a raid or party group
 			C_Timer.After(1, function()
@@ -6106,6 +6106,10 @@ local SPELL_POWER_PAIN = SPELL_POWER_PAIN or (PowerEnum and PowerEnum.Pain) or 1
 
 	function Details222.Parser.OnParserEvent(self, event, ...)
 		local time, token, hidding, who_serial, who_name, who_flags, who_flags2, target_serial, target_name, target_flags, target_flags2, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12 = CombatLogGetCurrentEventInfo(...)
+
+		--the server doesn't send the encounter events, find the bosses here (see encounters_coa.lua)
+		Details222.CoAEncounters.OnCombatLogEvent(token, who_serial, who_name, who_flags, target_serial, target_name, target_flags, A1)
+
 		local func = token_list[token]
 
 		if (func) then

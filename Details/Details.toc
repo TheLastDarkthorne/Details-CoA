@@ -33,6 +33,8 @@ Definitions.lua
 boot.lua
 indent.lua
 core\util.lua
+classes\encounters_coa_data.lua
+classes\encounters_coa.lua
 functions\mixin.lua
 API.lua
 textures.lua

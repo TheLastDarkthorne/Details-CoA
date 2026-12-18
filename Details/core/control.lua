@@ -132,10 +132,8 @@
 	end
 
 	local foundEncounterInfo = function(index, name, zone, mapId, diff, encounterid)
-		local mapID = C_Map.GetBestMapForUnit("player")
-		if (not mapID) then
-			return
-		end
+		--the client may have no map for an instance, the boss is known without it
+		local mapID = C_Map.GetBestMapForUnit("player") or 0
 
 		local encounterJournalId = Details:GetInstanceEJID(mapID, name, encounterid)
 

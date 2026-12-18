@@ -415,11 +415,15 @@
 
 	--get the npc id from guid
 	function Details:GetNpcIdFromGuid (guid)
+		if (type(guid) ~= "string") then
+			return 0
+		end
 		local NpcId = select( 6, strsplit( "-", guid ) )
 		if (NpcId) then
-			return tonumber( NpcId )
+			return tonumber( NpcId ) or 0
 		end
-		return 0
+		--3.3.5 guids are hexadecimal
+		return Details222.GetNpcIdFromHexGuid(guid) or 0
 	end
 
 	function Details:GetSourceFromNpcId (npcId)
@@ -1303,7 +1307,7 @@ end
 		end
 
 		Details:StopCombatTicker()
-		Details:SairDoCombate()
+		Details222.CoAEncounters.LeaveCombat()
 		return false
 	end
 

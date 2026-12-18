@@ -140,6 +140,7 @@ function Details:CreateCallbackListeners()
 
     event_frame:RegisterEvent("ENCOUNTER_START")
     event_frame:RegisterEvent("ENCOUNTER_END")
+    Details:RegisterEncounterListener(event_frame)
     event_frame:RegisterEvent("PLAYER_REGEN_ENABLED")
 
     if (_G.DBM) then

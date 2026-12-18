@@ -910,6 +910,9 @@ local installPluginFunc = function()
 
 		edFrame:RegisterEvent("ENCOUNTER_START")
 		edFrame:RegisterEvent("ENCOUNTER_END")
+		if (Details.RegisterEncounterListener) then
+			Details:RegisterEncounterListener(edFrame)
+		end
 		encounterDetails.EnemySpellPool = encounterDetails.charsaved.encounter_spells
 		enemy_spell_pool = encounterDetails.EnemySpellPool
 		encounterDetails.CLEvents = CreateFrame("frame", nil, UIParent, "BackdropTemplate")
