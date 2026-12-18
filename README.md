@@ -2,7 +2,7 @@
 
 This repository holds the Details! Damage Meter addon for World of Warcraft 3.3.5 (Wrath of the Lich King), with fixes for [Conquest of Azeroth](https://github.com/Conquest-of-AzerothCore/azerothcore-wotlk-coa). It includes the main Details addon and all 12 of its plugins.
 
-The addon still works on a standard 3.3.5 server. The Conquest of Azeroth (CoA) changes turn on only when the CoA server needs them.
+The addon requires the Conquest of Azeroth (CoA) client, because it uses libraries and functions that a standard 3.3.5 client doesn't have. The CoA changes turn on only when the server needs them.
 
 ## What this version changes
 
@@ -13,6 +13,8 @@ The addon still works on a standard 3.3.5 server. The Conquest of Azeroth (CoA) 
   - Necromancer pets
 - **Shares pet owners with your group.** The combat log marks the units you own, so your own summons always count. For a teammate's script summons, the log shows only that the unit belongs to someone in your group, not who. Each copy of this version tells the rest of your party or raid which units belong to its player, so your copy learns the owners from teammates who run it too. For more information, see [Teammates without this version](#teammates-without-this-version).
 - **Shows pet ability names.** Some CoA pets deal damage through helper spells that carry the pet's name, so the breakdown shows entries like "Tentacle of C'Thun (Tentacle of C'Thun)." The addon watches which ability the pet casts right before each hit and shows the real ability instead, for example "Mental Assault (Tentacle of C'Thun)." It accepts a name only after several matching casts, and it rejects a name if casts ever disagree.
+- **Names boss segments.** Boss fights in dungeons and raids appear under the boss's name instead of "Trash cleanup."
+- **Turns on by default.** Earlier versions stayed off for each character until you selected Details in the **AddOns** list.
 - **Fixes the `tabela_pets` error** in the Details_TimeLine plugin.
 - **Fixes an error in absorb handling** that repeated many times in each fight.
 - **Reduces slowdown in long sessions.** The addon clears caches that grew without limit, and the errors that repeated during combat are gone.
@@ -24,6 +26,18 @@ The addon still works on a standard 3.3.5 server. The Conquest of Azeroth (CoA) 
 1. Delete any existing `Details` and `Details_*` folders from your `Interface\AddOns` folder.
 1. Extract the zip into `Interface\AddOns`. Each addon gets its own folder, such as `Interface\AddOns\Details`.
 1. Start the game.
+1. On the character selection screen, click **AddOns**, and then make sure that **Details! Damage Meter** is selected. To use a plugin, select it too. Most plugins are off by default.
+
+## If Details doesn't appear
+
+Check the following:
+
+- **The addon is selected.** The game saves the **AddOns** list separately for each realm and character. A character on the Public Test Realm (PTR) doesn't use your choices from the live realm.
+- **The folders are in the right place.** The file `Interface\AddOns\Details\Details.toc` must exist. If it's one folder deeper, such as `Interface\AddOns\Details-CoA-v1.0.0\Details\Details.toc`, then move the `Details` and `Details_*` folders up into `Interface\AddOns`.
+- **You downloaded the release zip.** The **Source code** downloads put the addons inside an extra folder.
+- **You restarted the game.** The game finds added addons only when it starts. Typing `/reload` isn't enough.
+
+If Details still doesn't appear, open an [issue](https://github.com/TheLastDarkthorne/Details-CoA/issues). Include your realm, the text of any Lua error, and the lines that mention Details in `Logs\FrameXML.log`.
 
 ## Pet ability names setting
 

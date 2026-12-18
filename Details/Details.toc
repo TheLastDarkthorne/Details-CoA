@@ -1,5 +1,5 @@
 ## Interface: 30300
-## DefaultState: disabled
+## DefaultState: enabled
 ## Title: Details! Damage Meter
 ## Notes: Essential tool to analyze combat encounters.
 ## Notes-ruRU: Незаменимый инструмент, чтобы произвести впечатление на цыпочку в вашем рейде.
