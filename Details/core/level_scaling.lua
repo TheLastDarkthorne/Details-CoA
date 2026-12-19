@@ -16,6 +16,8 @@ local GetNumGroupMembers = GetNumGroupMembers
 local GetTime = GetTime
 local GetExpansionLevel = GetExpansionLevel
 local floor = math.floor
+local max = math.max
+local min = math.min
 local bitBand = bit.band
 local tonumber = tonumber
 local pcall = pcall
@@ -31,6 +33,9 @@ LevelScaling.observedLevelScalingContextDuration = LevelScaling.observedLevelSca
 LevelScaling.levelCache = LevelScaling.levelCache or {}
 
 local OBJECT_TYPE_PLAYER = 0x00000400
+local OBJECT_CONTROL_PLAYER = 0x00000100
+-- DestinyWeaver.Scaling.Offset: scaled open world creatures stand this far below the player who sees them.
+local OPEN_WORLD_LEVEL_OFFSET = 4
 local JSON_NULL = {}
 local LEVEL_SCALING_UNIT_IDS = {"target", "focus", "mouseover", "targettarget", "pettarget"}
 
@@ -420,6 +425,47 @@ function LevelScaling:SetDamageModifierJson(jsonText)
 	self:SetDamageModifierTable(normalizeJsonPayload(jsonDecode(jsonText)))
 end
 
+function LevelScaling:SetCreatureHealth(healthByLevel)
+	self.creatureHealth = healthByLevel
+end
+
+function LevelScaling:SetDungeonLevelRanges(rangesByMapId)
+	self.dungeonLevelRanges = rangesByMapId
+end
+
+-- The level at which a player of the given level sees scaled creatures in the current zone.
+-- In the open world a creature's own level can be higher than this, but the client isn't told that level.
+function LevelScaling:GetCreatureViewLevel(playerLevel)
+	local _, instanceType, _, _, _, _, _, mapId = GetInstanceInfo()
+	if (instanceType == "none") then
+		return max(1, playerLevel - OPEN_WORLD_LEVEL_OFFSET)
+	end
+
+	local range = self.dungeonLevelRanges and self.dungeonLevelRanges[mapId]
+	if (range) then
+		return min(max(playerLevel, range[1]), range[2])
+	end
+
+	return playerLevel
+end
+
+-- Converts damage from the size the source player sees to the size this player sees, in percent.
+function LevelScaling:GetServerDamageModifier(sourceLevel, targetLevel, targetFlags)
+	-- the server scales creatures only, never players or their pets
+	if (targetFlags and (bitBand(targetFlags, OBJECT_TYPE_PLAYER) ~= 0 or bitBand(targetFlags, OBJECT_CONTROL_PLAYER) ~= 0)) then
+		return nil
+	end
+
+	local creatureHealth = self.creatureHealth
+	local sourceHealth = creatureHealth and creatureHealth[self:GetCreatureViewLevel(sourceLevel)]
+	local targetHealth = creatureHealth and creatureHealth[self:GetCreatureViewLevel(targetLevel)]
+	if (not sourceHealth or not targetHealth) then
+		return nil
+	end
+
+	return targetHealth / sourceHealth * 100
+end
+
 function LevelScaling:GetCachedUnitLevel(unitGUID)
 	if (not unitGUID or unitGUID == "") then
 		return nil
@@ -481,7 +527,7 @@ function LevelScaling:GetDamageModifier(sourceLevel, targetLevel, token, spellId
 		return byOrigin and getExpansionModifier(byOrigin[targetLevel])
 	end
 
-	return nil
+	return self:GetServerDamageModifier(sourceLevel, targetLevel, targetFlags)
 end
 
 function LevelScaling:IsVisibleLevelScaledUnit(unitGUID)

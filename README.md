@@ -14,6 +14,7 @@ The addon requires the Conquest of Azeroth (CoA) client, because it uses librari
 - **Shares pet owners with your group.** The combat log marks the units you own, so your own summons always count. For a teammate's script summons, the log shows only that the unit belongs to someone in your group, not who. Each copy of this version tells the rest of your party or raid which units belong to its player, so your copy learns the owners from teammates who run it too. For more information, see [Teammates without this version](#teammates-without-this-version).
 - **Shows pet ability names.** Some CoA pets deal damage through helper spells that carry the pet's name, so the breakdown shows entries like "Tentacle of C'Thun (Tentacle of C'Thun)." The addon watches which ability the pet casts right before each hit and shows the real ability instead, for example "Mental Assault (Tentacle of C'Thun)." It accepts a name only after several matching casts, and it rejects a name if casts ever disagree.
 - **Names boss segments.** Boss fights in dungeons and raids appear under the boss's name instead of "Trash cleanup."
+- **Adjusts teammate damage the way the server scales it.** Where the server scales creatures to each player's level, players at different levels see different numbers for the same hit. The addon converts your teammates' damage to your level with the server's own creature health values. It doesn't change your own damage.
 - **Turns on by default.** Earlier versions stayed off for each character until you selected Details in the **AddOns** list.
 - **Fixes the `tabela_pets` error** in the Details_TimeLine plugin.
 - **Fixes an error in absorb handling** that repeated many times in each fight.
@@ -57,6 +58,7 @@ When the setting is off, every spell shows the name the game gives it.
 ## Known limits
 
 - The addon can't count damage or healing that the server never writes to the combat log.
+- In the open world, the client doesn't report a scaled creature's original level. If that level is higher than the one a lower-level teammate's scaling would use, then the teammate's damage shows too high.
 - If one helper spell serves several different abilities, the addon can't split its damage between them, and it keeps the game's name for that spell.
 
 ### Teammates without this version
