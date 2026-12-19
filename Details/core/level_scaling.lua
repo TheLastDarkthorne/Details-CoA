@@ -10,6 +10,7 @@ local UnitIsLevelScaling = UnitIsLevelScaling
 local IsInGroup = IsInGroup
 local IsInRaid = IsInRaid
 local IsInInstance = IsInInstance
+local IsInLFGDungeon = IsInLFGDungeon
 local GetInstanceInfo = GetInstanceInfo
 local GetNumGroupMembers = GetNumGroupMembers
 local GetTime = GetTime
@@ -29,7 +30,6 @@ LevelScaling.levelScalingActiveCacheDuration = LevelScaling.levelScalingActiveCa
 LevelScaling.observedLevelScalingContextDuration = LevelScaling.observedLevelScalingContextDuration or 300
 LevelScaling.levelCache = LevelScaling.levelCache or {}
 
-local LE_PARTY_CATEGORY_INSTANCE = LE_PARTY_CATEGORY_INSTANCE
 local OBJECT_TYPE_PLAYER = 0x00000400
 local JSON_NULL = {}
 local LEVEL_SCALING_UNIT_IDS = {"target", "focus", "mouseover", "targettarget", "pettarget"}
@@ -523,25 +523,19 @@ function LevelScaling:GetObservedLevelScalingContext(now)
 	return context.active
 end
 
+-- Conquest of AzerothCore scales a five-player dungeon only on Normal difficulty, and only for a
+-- Dungeon Finder group inside the dungeon it was assigned. IsInLFGDungeon checks that assignment.
 function LevelScaling:IsLevelScalingInstanceContext()
 	if (not IsInInstance or not IsInInstance() or not GetInstanceInfo) then
 		return false
 	end
 
-	local _, instanceType, _, _, _, _, _, _, _, lfgDungeonId = GetInstanceInfo()
-	if (instanceType ~= "party") then
+	local _, instanceType, difficultyId = GetInstanceInfo()
+	if (instanceType ~= "party" or difficultyId ~= 1) then
 		return false
 	end
 
-	if (LE_PARTY_CATEGORY_INSTANCE and IsInGroup and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)) then
-		return true
-	end
-
-	if (lfgDungeonId ~= nil and lfgDungeonId > 0) then
-		return true
-	end
-
-	return true
+	return IsInLFGDungeon and IsInLFGDungeon() and true or false
 end
 
 function LevelScaling:IsGroupedLevelScalingActive(targetActor, targetOwner)
